@@ -176,7 +176,7 @@ string index signature의 타입은 number index signature의 타입을 담을 �
 
 ### Interface ? operator
 
-속성에 ? operator를 사용하게되면 type정의에 undefined를 추가하는 결과를 얻게된다.
+속성에 ? operator를 사용하게 되면 type정의에 undefined를 추가하는 결과를 얻게된다.
 
 ```
 // (property) SquareConfig.color?: number | undefined
@@ -192,9 +192,9 @@ interface SquareConfig {
 variable as assertedType
 ```
 
-variable이 assertedType이라는 타입이라고 typescript 컴파일에게 속이듯이 동작한다.
+variable이 assertedType이라는 타입이라고 강제로 지정하는 기능이다.
 
-즉, 실제 c, c++에서의 타입 캐스팅처럼은 동작하지않는다는 이야기이다.
+하지만, 실제 c, c++에서의 타입 캐스팅처럼은 동작하지않으므로 유의해서 사용해야한다.
 
 ### undefined, null, void
 
