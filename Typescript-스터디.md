@@ -8,7 +8,7 @@
 
 방안 1. typescript의 문서를 정독하여 서로 내용을 공유해서 각자가 알맞은 학습을 했는지 확인할 수 있게하는 방향으로 진행.
 
-## 1일차 학습 상황 (2019/11/5)
+## 1일 차 학습 상황 (2019/11/5)
 
 ### Type alias
 
@@ -73,3 +73,133 @@ interface Temp<T> {
 ```
 Array<number>
 ```
+
+---
+
+## 2일 차 학습 상황
+
+20분 정도 남는 시간에 학습하기로 함.
+
+### Function Declaration
+
+```
+// function ({ a, b }: type = { a: default_a, b: default_b })
+// function declaration
+type apple = {
+  a: number;
+  b: number;
+}
+function test({ a = 0, b = 1 }: apple = {a: 1, b: 2}) {
+  console.log('apple', a, b);
+}
+
+// 결과: 'apple' 1 2
+test()
+```
+
+인터페이스에서 함수 타입 선언은 다음 예시처럼 할 수 있다.
+
+```
+type Callback = (src: number) => void
+
+interface IEngine {
+  energy(callback: Callback): number
+}
+
+class AppleIEngin implements IEngine {
+  constructor() {
+    console.log('apple engine create');
+  }
+
+  // 이름도 인터페이스에서 선언된것과 같아야한다.
+  energy(cb: Callback) {
+    cb(10);
+    return 10;
+  }
+}
+
+const apple = new AppleIEngin();
+// 결과 : 10
+const ret = apple.energy((num) => { console.log(num) });
+// 결과 : 10
+console.log(ret);
+```
+
+### Indexable Type
+
+Indexable Type은 특정 배열의 원소 타입 혹은 특정 객체 속성의 타입을 지원하는 기능이다.
+
+a[1]또는 b['apple']에 타입을 지정하고 싶을때 [propType: number]: any 혹은 [propType: string]: any처럼 지정할 수 있다.
+
+```
+interface SquareConfig {
+  color?: string;
+  width?: number;
+  // a['stringIndex'] = 'any type!'
+  [hello: string]: any;
+}
+
+function createSquare(config: SquareConfig) {
+  console.log('square', config.color, config.width, config.hoho, config.hello, config.colour);
+}
+
+// 결과: 'square' undefined 100 123 undefined 'red'
+createSquare({ colour: "red", width: 100, hoho: 123 });
+```
+
+Indexable Type의 index signature는 []안에 있는 내용을 이야기한다.
+
+지원하는 index signature는 number와 string 둘만 지원되고(배열과 객체)
+
+number index signature의 결과타입은 string index signature의 결과타입의 서브 타입이어야한다.
+
+예를 들면 다음과 같다.
+
+```
+class Animal {
+// ...
+}
+class Cat extends Animal {
+// ...
+}
+
+interface Foo {
+  [index: number]: Animal;
+  // 오류! Animal type은 Cat type의 subtype이 아니다.
+  [index: string]: Cat;
+}
+```
+
+number index signature는 javascript에서 object로 접근하기전에 string으로 변경해서 사용하기때문에 
+
+string index signature의 타입은 number index signature의 타입을 담을 수 있는 부모 타입 혹은 같은 타입이어야한다.
+
+### Interface ? operator
+
+속성에 ? operator를 사용하게되면 type정의에 undefined를 추가하는 결과를 얻게된다.
+
+```
+// (property) SquareConfig.color?: number | undefined
+
+interface SquareConfig {
+  color?: number;
+}
+```
+
+### type assertion
+
+```
+variable as assertedType
+```
+
+variable이 assertedType이라는 타입이라고 typescript 컴파일에게 속이듯이 동작한다.
+
+즉, 실제 c, c++에서의 타입 캐스팅처럼은 동작하지않는다는 이야기이다.
+
+### undefined, null, void
+
+undefined와 null값은 각자의 이름으로된 타입을 지닌다.
+
+void는 반환값이 없음을 표현하고 싶을때 사용하는 타입이다.
+
+
