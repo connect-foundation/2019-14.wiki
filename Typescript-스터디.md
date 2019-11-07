@@ -234,3 +234,44 @@ interface NotOkay {
 number 타입으로 반환된 타입 Animal이 string 타입으로 반환된 타입 Dog의 서브타입이 아니므로 에러가 발생한다.
 ![IS-A](https://user-images.githubusercontent.com/46277703/68385498-41950580-019d-11ea-8841-c90eaa82a9cb.JPG)
 > (Dog가 Animal의 서브타입이다.)
+
+### Structual SubTyping
+```js
+interface Named {
+    name: string;
+}
+
+class Person {
+    name: string;
+}
+
+let p: Named;
+// OK, because of structural typing
+p = new Person();
+```
+
+위의 코드를 보면 Named 인터페이스로 타입을 지정하고 Person 클래스의 인스턴스를 넣었다. java나 C#은 이럴 경우 에러를 낸다. (저런 언어들을 nominally-typed languages이라고 한다.)
+
+위 코드를 실행해도 에러가 나지 않는 이유는 Named의 멤버 타입과 person의 멤버 타입이 같기 때문이다.
+
+### Type Compatibility
+```js
+let x = (a: number) => 0;
+let y = (b: number, s: string) => 0;
+
+y = x; // OK
+x = y; // Error
+```
+위의 예제를 structual subtyping을 적용해 보면 이해하기 쉽다. 각각의 가진 파라미터 타입들이 달라서 위와 같은 경우가 나온다.
+그렇다면 왜 타입스크립트는 이와 같은 시스템을 채택한 걸까? 공식 문서에서는 다음과 같이 나와 있다.
+
+```js
+let items = [1, 2, 3];
+
+// Don't force these extra parameters
+items.forEach((item, index, array) => console.log(item));
+
+// Should be OK!
+items.forEach(item => console.log(item));
+```
+사용하지 않는 파라미터들은 추가하지 말라는 것처럼 불필요한(타입이 맞지 않으면) 경우를 막으려고 하기 때문이다.
