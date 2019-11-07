@@ -232,8 +232,50 @@ interface NotOkay {
 (자바스크립트는 object에 대해 인덱스하기 전 문자열로 변환하므로 `100` 인덱스는 `"100"` 인덱스와 같다.)
 
 number 타입으로 반환된 타입 Animal이 string 타입으로 반환된 타입 Dog의 서브타입이 아니므로 에러가 발생한다.
+
 ![IS-A](https://user-images.githubusercontent.com/46277703/68385498-41950580-019d-11ea-8841-c90eaa82a9cb.JPG)
 > (Dog가 Animal의 서브타입이다.)
+
+### Interface Extending Classes
+
+- `interface`가 `class`를 상속할 때, 클래스의 member들(`private`, `protected` 포함)을 상속하지만 implementation은 상속하지 않는다. (implementation을 제공하지 않는 클래스를 선언한다.))
+
+- **`private` 혹은 `protected` member를 가진 클래스를 상속하는 `interface`는 그 클래스 혹은 서브클래스로 구현해야한다.**
+
+```ts
+class Control {
+    private state: any;
+}
+
+interface SelectableControl extends Control {
+    select(): void;
+}
+
+class Button extends Control implements SelectableControl {
+    select() { }
+}
+
+class TextBox extends Control {
+    select() { }
+}
+
+// Error: Property 'state' is missing in type 'Image'.
+class Image implements SelectableControl {
+    private state: any;
+    select() { }
+}
+
+class Location {
+
+}
+```
+
+SelectableControl interface는 Control 클래스의 state를 포함한다.  
+state가 `private` member이므로 SelectableControl을 implement하려면 Control 클래스 혹은 서브클래스여야한다.
+
+- Image 는 SelectableControl을 implement하지만 Control (서브)클래스가 아니므로 에러가 발생한다.
+SelectableControl를 통해 Control 내 `private` member인 `state`에 접근할 수 있다.
+- Button, TextBox는 SelectableControl의 서브타입이지만 Image와 Location은 아니다.
 
 ### Structual SubTyping
 ```js
