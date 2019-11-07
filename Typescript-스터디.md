@@ -202,4 +202,35 @@ undefined와 null값은 각자의 이름으로된 타입을 지닌다.
 
 void는 반환값이 없음을 표현하고 싶을때 사용하는 타입이다.
 
+---
 
+## 3일 차 학습 상황 (2019/11/7)
+
+오전 시간을 활용해 학습
+
+### Indexable Types
+
+- Indexable types는 인덱스의 타입을 묘사하는 index signature를 갖는다.
+- Index signature는 `string`과 `number` 두 타입이 있다.
+
+```ts
+class Animal {
+    name: string;
+}
+class Dog extends Animal {
+    breed: string;
+}
+
+// Error: indexing with a numeric string might get you a completely separate type of Animal!
+interface NotOkay {
+    [x: number]: Animal;
+    [x: string]: Dog;
+}
+```
+
+**Index signature의 `number` 타입으로 반환된 타입은 `string` 타입으로 반환된 타입의 서브타입이어야만 한다.**
+(자바스크립트는 object에 대해 인덱스하기 전 문자열로 변환하므로 `100` 인덱스는 `"100"` 인덱스와 같다.)
+
+number 타입으로 반환된 타입 Animal이 string 타입으로 반환된 타입 Dog의 서브타입이 아니므로 에러가 발생한다.
+![IS-A](https://user-images.githubusercontent.com/46277703/68385498-41950580-019d-11ea-8841-c90eaa82a9cb.JPG)
+> (Dog가 Animal의 서브타입이다.)
