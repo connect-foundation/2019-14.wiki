@@ -228,7 +228,7 @@ interface NotOkay {
 }
 ```
 
-**Index signature의 `number` 타입으로 반환된 타입은 `string` 타입으로 반환된 타입의 서브타입이어야만 한다.**
+**Index signature의 `number` 타입으로 반환된 타입은 `string` 타입으로 반환된 타입의 서브타입이어야만 한다.**  
 (자바스크립트는 object에 대해 인덱스하기 전 문자열로 변환하므로 `100` 인덱스는 `"100"` 인덱스와 같다.)
 
 number 타입으로 반환된 타입 Animal이 string 타입으로 반환된 타입 Dog의 서브타입이 아니므로 에러가 발생한다.
@@ -273,8 +273,8 @@ class Location {
 SelectableControl interface는 Control 클래스의 state를 포함한다.  
 state가 `private` member이므로 SelectableControl을 implement하려면 Control 클래스 혹은 서브클래스여야한다.
 
-- Image 는 SelectableControl을 implement하지만 Control (서브)클래스가 아니므로 에러가 발생한다.
-SelectableControl를 통해 Control 내 `private` member인 `state`에 접근할 수 있다.
+- Image 는 SelectableControl을 implement하지만 Control (서브)클래스가 아니므로 에러가 발생한다.  
+(SelectableControl를 통해 Control 내 `private` member인 `state`에 접근할 수 있다.)
 - Button, TextBox는 SelectableControl의 서브타입이지만 Image와 Location은 아니다.
 
 ### Structual SubTyping
