@@ -240,7 +240,7 @@ number 타입으로 반환된 타입 Animal이 string 타입으로 반환된 타
 
 - `interface`가 `class`를 상속할 때, 클래스의 member들(`private`, `protected` 포함)을 상속하지만 implementation은 상속하지 않는다. (implementation을 제공하지 않는 클래스를 선언한다.))
 
-- **`private` 혹은 `protected` member를 가진 클래스를 상속하는 `interface`는 그 클래스 혹은 서브클래스로 구현해야한다.**
+- **`private` 혹은 `protected` member를 가진 클래스를 상속하는 `interface`를 implement 하려면 그 클래스 혹은 서브클래스로 구현해야한다.**
 
 ```ts
 class Control {
