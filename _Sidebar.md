@@ -6,6 +6,7 @@
  * [커밋 규칙](https://github.com/connect-foundation/2019-14/wiki/커밋-규칙)
  * [풀 리퀘스트 규칙](https://github.com/connect-foundation/2019-14/wiki/풀-리퀘스트-규칙)
  * [코딩 컨밴션](https://github.com/connect-foundation/2019-14/wiki/코딩-컨밴션)
+ * [브랜치 전략](https://github.com/connect-foundation/2019-14/wiki/브랜치-전략)
 ---
  * [스크럼](https://github.com/connect-foundation/2019-14/wiki/스크럼)
  * [레퍼런스](https://github.com/connect-foundation/2019-14/wiki/참고할-사이트-및-레퍼런스)
