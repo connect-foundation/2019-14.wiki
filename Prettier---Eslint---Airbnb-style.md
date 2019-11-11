@@ -9,7 +9,8 @@
         "node": true
     },
     "plugins": ["prettier"],
-    "extends": ["prettier", "airbnb"],
+    // airbnb가 먼저 와야한다. 그래야 prettier와 문제가 되는 세팅을 취소하도록 덮을 수 있다.
+    "extends": ["airbnb", "prettier"],
     "rules": {
          "prettier/prettier": "error"
     }
