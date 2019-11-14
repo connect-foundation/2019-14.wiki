@@ -7,7 +7,7 @@ git remote add upstream https://github.com/connect-foundation/2019-14
 
 ref[1]: [fork한 repository를 최신화하기](https://json.postype.com/post/210431)
 
-## rebase를 통해 불필요한 Merge를 줄이기
+## Rebase를 통해 불필요한 Merge를 줄이기
 
 develop브랜치에 feature브랜치에 구현해둔 commit을 올리고 싶다.
 ```
