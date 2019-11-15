@@ -47,8 +47,3 @@ git merge feature
 7. origin에 푸시한다.
 8. PR을 작성한다.
 9. PROFIT!
-
-
-git checkout review
-git checkout master
-git branch review
