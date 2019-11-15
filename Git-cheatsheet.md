@@ -32,3 +32,22 @@ git rebase develop
 git checkout develop
 git merge feature
 ```
+
+## Review brunch에 원하는 코드만 PR 요청하기
+
+1. 리뷰를 받을 코드가 존재하는 브런치로 체크아웃한다.
+2. 체크아웃된 브런치를 기반으로 --orphan 옵션을 주어 새 브런치를 만들고, 이동한다.
+3. 원하는 코드를 커밋한다.
+  - 커밋id 복사할 것
+4. 나머지 코드를 전부 지우거나 커밋한다.
+  - 지우거나 커밋하지 않으면 다른 브런치로 체크아웃을 하지 못한다.
+5. reivew 브런치로 체크아웃한다.
+6. git cherry-pick [commit id] 명령어로 원하는 커밋을 가져온다.
+7. origin에 푸시한다.
+8. PR을 작성한다.
+9. PROFIT!
+
+
+git checkout review
+git checkout master
+git branch review
