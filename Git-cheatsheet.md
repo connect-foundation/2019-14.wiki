@@ -1,3 +1,31 @@
+
+## git에서 unstaged files만을 추가하고 싶을때
+
+상황
+```
+unstaged to commit:
+- file1.txt
+- file2.txt
+ ....
+- file1000.txt
+
+
+untracked files:
+- newfile1.txt
+```
+
+```
+// unstaged file들만 추가한다.
+git add -u
+
+// untracked만 남고 unstaged file은 다 stage area로 넘어간다
+git status
+
+untracked files:
+- newfile1.txt
+```
+
+
 ## Fork한 repository를 최신화하기
 
 ```
