@@ -2,13 +2,15 @@
 
 ---
 
--[Milestone](https://github.com/connect-foundation/2019-14/milestones)-
+### [Milestones](https://github.com/connect-foundation/2019-14/milestones)
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 |Complete|✅|✅|✅|✅|✅|✅|
 |Progress|100%|100%|100%|100%|100%|100%|
 ---
+
+### Index
 
  - [프로젝트 기획](https://github.com/connect-foundation/2019-14/wiki/프로젝트-기획)
  - [그라운드 룰](https://github.com/connect-foundation/2019-14/wiki/그라운드-룰)
